@@ -9,6 +9,7 @@
     "modules-left": [
         "sway/workspaces",
         "tray",
+        "clock",
         "sway/mode",
         "sway/scratchpad",
         "custom/media"
@@ -23,7 +24,6 @@
         "backlight",
         "battery",
         "battery#bat2",
-        "clock",
         "custom/power"
     ],
     // Modules configuration

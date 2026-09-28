@@ -78,7 +78,7 @@ button {
     padding: 0 5px;
     background-color: transparent;
     color: #e5e9f0;
-    border-radius: 2pt;
+    /* border-radius: 2pt; */
 }
 
 #workspaces button:hover {
