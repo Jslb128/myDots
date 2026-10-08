@@ -9,13 +9,13 @@
     "modules-left": [
         "sway/workspaces",
         "tray",
-        "clock",
+        "sway/window",
         "sway/mode",
         "sway/scratchpad",
         "custom/media"
     ],
     "modules-center": [
-        "sway/window"
+		"clock"
     ],
    "modules-right": [
         "mpd",
