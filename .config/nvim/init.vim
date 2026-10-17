@@ -1,13 +1,13 @@
 set number
 set norelativenumber
 set signcolumn=yes
-
 " colorscheme 
 lua require('plugins')
 colorscheme nord
 syntax on
 
 set smartindent
+set noexpandtab
 set shiftwidth=4
 set tabstop=4
 
