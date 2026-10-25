@@ -12,9 +12,10 @@
 # wofi
 # lxpolkit
 
+#-----------#
+# Variables #
+#-----------#
 
-### Variables
-#
 # Logo key. Use Mod1 for Alt.
 set $mod Mod4
 # Home row direction keys, like vim
@@ -30,13 +31,18 @@ set $menu wofi --show drun
 set $browser /usr/bin/firefox
 
 include /etc/sway/config-vars.d/*
+#---------#
+# Startup #
+#---------#
 
-### Startup
 #load lxpolit for authentication agent
 #exec lxpolkit
 seat seat0 xcursor_theme Adwaita 32
 
-### Output configuration
+#----------------------#
+# Output configuration #
+#----------------------#
+
 # Default wallpaper
 output * bg /usr/share/backgrounds/wallhaven-9o53z1_1920x1200.png fill
 
@@ -47,21 +53,24 @@ output * bg /usr/share/backgrounds/wallhaven-9o53z1_1920x1200.png fill
 #
 # You can get the names of your outputs by running: swaymsg -t get_outputs
 
-### Idle configuration
-#
-# Example configuration:
-#
-#exec swayidle -w \
-#        timeout 300 'swaylock -f -c 000000' \
-#        timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
-#        before-sleep 'swaylock -f -c 000000'
+#--------------------#
+# Idle configuration #
+#--------------------#
+
+# idlelock
+
+exec swayidle -w \
+        timeout 300 'swaylock -f -c 000000' \
+        timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
+        before-sleep 'swaylock -f -c 000000'
 
 # This will lock your screen after 300 seconds of inactivity, then turn off
 # your displays after another 300 seconds, and turn your screens back on when
 # resumed. It will also lock your screen before your computer goes to sleep.
 
-### Input configuration
-
+#---------------------#
+# Input configuration #
+#---------------------#
    input type:touchpad {
        dwt enabled
        tap enabled
@@ -82,9 +91,12 @@ output * bg /usr/share/backgrounds/wallhaven-9o53z1_1920x1200.png fill
 # You can also configure each device individually.
 # Read `man 5 sway-input` for more information about this section.
 
-### Key bindings
+#--------------#
+# Key bindings #
+#--------------#
+
 #
-# Basics:
+# Basics
 #
     # Start a terminal
     bindsym $mod+Return exec $term
@@ -111,7 +123,7 @@ output * bg /usr/share/backgrounds/wallhaven-9o53z1_1920x1200.png fill
     # Exit sway (logs you out of your Wayland session)
     bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
 #
-# Moving around:
+# Moving around
 #
     # Move your focus around
     bindsym $mod+$left focus left
@@ -135,7 +147,7 @@ output * bg /usr/share/backgrounds/wallhaven-9o53z1_1920x1200.png fill
     bindsym $mod+Shift+Up move up
     bindsym $mod+Shift+Right move right
 #
-# Workspaces:
+# Workspaces
 #
     # Switch to workspace
     bindsym $mod+1 workspace number 1
@@ -162,7 +174,7 @@ output * bg /usr/share/backgrounds/wallhaven-9o53z1_1920x1200.png fill
     # Note: workspaces can have any name you want, not just numbers.
     # We just use 1-10 as the default.
 #
-# Layout stuff:
+# Layout stuff
 #
     # You can "split" the current object of your focus with
     # $mod+b or $mod+v, for horizontal and vertical splits
@@ -187,9 +199,9 @@ output * bg /usr/share/backgrounds/wallhaven-9o53z1_1920x1200.png fill
 
     # Move focus to the parent container
     bindsym $mod+a focus parent
-#
-# Scratchpad:
-#
+#------------#
+# Scratchpad #
+#------------#
     # Sway has a "scratchpad", which is a bag of holding for windows.
     # You can send windows there and get them back later.
 
@@ -199,9 +211,9 @@ output * bg /usr/share/backgrounds/wallhaven-9o53z1_1920x1200.png fill
     # Show the next scratchpad window or hide the focused scratchpad window.
     # If there are multiple scratchpad windows, this command cycles through them.
     bindsym $mod+minus scratchpad show
-#
-# Resizing containers:
-#
+#---------------------#
+# Resizing containers #
+#---------------------#
 mode "resize" {
     # left will shrink the containers width
     # right will grow the containers width
@@ -223,9 +235,9 @@ mode "resize" {
     bindsym Escape mode "default"
 }
 bindsym $mod+r mode "resize"
-#
-# Utilities:
-#
+#-----------#
+# Utilities #
+#-----------#
     # Special keys to adjust volume via PulseAudio
     bindsym --locked XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
     bindsym --locked XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%-
@@ -240,9 +252,10 @@ bindsym $mod+r mode "resize"
 # Take screenshots:
     bindsym $mod+Shift+s exec grim -g "$(slurp)"
 
-#
-# Status Bar:
-#
+#------------#
+# Status Bar #
+#------------#
+
 # Read `man 5 sway-bar` for more information about this section.
 
 bar {
@@ -251,7 +264,6 @@ bar {
 
     swaybar_command waybar
 }    
- for_window [app_id="org.prismlauncher.PrismLauncher"] floating enable 
 
 #
 # Theme
@@ -279,8 +291,14 @@ client.unfocused           #eceff4      #070707     #d8dee9     #596377     #3b4
 client.focused_inactive    #596377      #596377     #d8dee9     #596377     #596377
 client.urgent              #bf616a      #bf616a     #070707     #bf616a     #bf616a
 set $seethrough 0.96
+
+#--------------#
+# Window rules #
+#--------------#
+
 # Transparency
 #for_window [class=".*"] opacity $seethrough
+for_window [app_id="org.prismlauncher.PrismLauncher"] floating enable 
 for_window [app_id="code"] opacity $seethrough
 
 include /etc/sway/config.d/*
