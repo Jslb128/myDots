@@ -28,8 +28,8 @@
 !.config/wofi/
 !.config/wofi/**
 
-!.config/ghostty/
-!.config/ghostty/**
+!.config/foot/
+!.config/foot/**
 
 !.config/nvim/
 !.config/nvim/**

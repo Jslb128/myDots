@@ -264,7 +264,6 @@ bar {
 
     swaybar_command waybar
 }    
-
 #
 # Theme
 #
