@@ -3,7 +3,7 @@ This repository contains my Configuration files and Scripts.
 
 ## Packages
 - dunst
-- ghostty
+- foot 
 - sway
 - swaylock
 - waybar

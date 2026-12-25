@@ -97,7 +97,7 @@
     },
     "clock": {
         // "timezone": "America/New_York",
-        "tooltip-format": "<big>{:%d %B}</big>\n<tt><small>{calendar}</small></tt>",
+        "tooltip-format": "<big>{:%a %d %B}</big>\n<tt><small>{calendar}</small></tt>",
         "format-alt": "{:%d-%m-%Y}"
     },
     "backlight": {

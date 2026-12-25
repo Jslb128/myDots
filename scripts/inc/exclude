@@ -7,6 +7,7 @@
 
 # exlucde all
 *
+# but not
 !.config/
 !.bash_aliases
 !scripts/
@@ -36,7 +37,7 @@
 
 !.local/
 !.local/bin/
-!.local/bin/**
+!.local/bin/sway-vulkan
 
 !.local/share/
 !.local/share/fonts/
